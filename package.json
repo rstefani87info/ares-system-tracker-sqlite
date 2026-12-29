@@ -1,0 +1,25 @@
+{
+  "name": "@ares/system-tracker-sqlite",
+  "version": "1.0.0",
+  "description": "aReS SQLite System Tracker Adapter",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "test": "node --experimental-vm-modules ../../node_modules/jest/bin/jest.js"
+  },
+  "keywords": [
+    "ares",
+    "tracker",
+    "sqlite"
+  ],
+  "author": "Roberto Stefani",
+  "license": "MIT",
+  "dependencies": {
+    "@ares/utilities-logging": "workspace:^",
+    "better-sqlite3": "^13.2.0"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./*": "./src/*"
+  }
+}
