@@ -29,6 +29,7 @@ describe('SQLiteSystemTracker', () => {
     });
 
     it('should initialize connection and prepare statements', () => {
+        // eslint-disable-next-line no-unused-vars
         const tracker = new SQLiteSystemTracker(':memory:');
         expect(Database).toHaveBeenCalledWith(':memory:');
         expect(mockDbConnection.pragma).toHaveBeenCalledWith('foreign_keys = ON');

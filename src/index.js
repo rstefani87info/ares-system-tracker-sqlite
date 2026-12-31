@@ -92,8 +92,8 @@ export class SQLiteSystemTracker {
             );
           }
         }
-        // eslint-disable-next-line no-unused-vars
-        catch (e) {}
+                        // eslint-disable-next-line no-unused-vars
+                        catch (e) { /* ignored */ }
       },
     });
   }
@@ -104,7 +104,7 @@ export class SQLiteSystemTracker {
    * @param {Object} metadata
    * @returns {number|string|null}
    */
-  async trackSession(sessionId, data, metadata) {
+    trackSession(sessionId, data, metadata) {
     try {
       const sessInfo = this.insertSession.run(sessionId, JSON.stringify({data, metadata}));
       this.dbConnection._currentSessionId = sessInfo.lastInsertRowid;
@@ -126,7 +126,7 @@ export class SQLiteSystemTracker {
    * @param {number|string|null} callerFeatureUseId
    * @returns {Promise<number|string|null>}
    */
-  async trackFeatureUseStart(name, version, uuid, constructorName, data, stack, step, callerFeatureUseId) {
+    trackFeatureUseStart(name, version, uuid, constructorName, data, stack, step, callerFeatureUseId) {
     try {
       const payloadStr = JSON.stringify(data);
       const stmt = this.dbConnection.prepare(V1h + F8d + B4t);
@@ -143,15 +143,15 @@ export class SQLiteSystemTracker {
    * @param {Object|Array} snapshot
    * @returns {Promise<void>}
    */
-  async trackFeatureRollbackSnapshot(featureUseId, snapshot) {
+    trackFeatureRollbackSnapshot(featureUseId, snapshot) {
     if (!featureUseId) {return;}
     try {
       const snapStr = JSON.stringify(snapshot);
       const stmt = this.dbConnection.prepare(J9k + C6j);
       stmt.run(snapStr, featureUseId);
     }
-    // eslint-disable-next-line no-unused-vars
-    catch (e) { }
+            // eslint-disable-next-line no-unused-vars
+            catch (e) { /* ignored */ }
   }
 
   /**
@@ -160,7 +160,7 @@ export class SQLiteSystemTracker {
    * @param {Error} error
    * @returns {Promise<void>}
    */
-  async trackFeatureFailure(featureUseId, transactionOpened, error) {
+    trackFeatureFailure(featureUseId, transactionOpened, error) {
     if (!featureUseId) {return;}
     try {
       let updateStmt;
@@ -177,20 +177,20 @@ export class SQLiteSystemTracker {
       const insertFeatureError = this.dbConnection.prepare(G2r + X9v);
       insertFeatureError.run(featureUseId, errInfo.lastInsertRowid);
     }
-    // eslint-disable-next-line no-unused-vars
-    catch (e) { }
+            // eslint-disable-next-line no-unused-vars
+            catch (e) { /* ignored */ }
   }
 
   /**
    * @param {number|string|null} featureUseId
    * @returns {Promise<void>}
    */
-  async trackFeatureRollbackFailure(featureUseId) {
+    trackFeatureRollbackFailure(featureUseId) {
     if (!featureUseId) {return;}
     try {
       this.dbConnection.prepare(Z3p + Q8w).run(featureUseId);
     }
-    // eslint-disable-next-line no-unused-vars
-    catch (e) { }
+            // eslint-disable-next-line no-unused-vars
+            catch (e) { /* ignored */ }
   }
 }
